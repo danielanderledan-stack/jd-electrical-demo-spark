@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>JD Electrical — Demo Header</title>
+<meta name="description" content="JD Electrical — licensed electrical and earthworks crews. Demo header & parallax." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --accent:#1452F0;        /* deep vibrant blue */
+    --accent-bright:#2E74FF;
+    --accent-deep:#0B33C4;
+    --ink:#0B1426;
+    --ink-soft:#46536F;
+    --paper:#FFFFFF;
+    --mist:#F3F6FC;
+    --line:#E3EAF7;
+    --nav-h:64px;
+    --pad:clamp(18px,5vw,40px);
+    --shadow-soft:0 18px 50px -24px rgba(11,20,38,.45);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* ============ NAVBAR (square) ============ */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .25s ease, border-color .25s ease;
+  }
+  .nav--scrolled{box-shadow:0 10px 30px -18px rgba(11,20,38,.5);border-color:transparent}
+  .nav__inner{
+    height:var(--nav-h);
+    max-width:1120px;margin-inline:auto;
+    padding-inline:var(--pad);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+
+  /* Brand / monogram */
+  .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+  .brand__mark{
+    width:34px;height:34px;border-radius:9px;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--accent-bright),var(--accent-deep));
+    box-shadow:0 6px 16px -6px rgba(20,82,240,.7);
+    flex:0 0 auto;
+  }
+  .brand__mark svg{width:19px;height:19px}
+  .brand__text{display:flex;flex-direction:column;line-height:1}
+  .brand__text b{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;
+    letter-spacing:.04em;color:var(--ink);
+  }
+  .brand__text span{
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:8.5px;
+    letter-spacing:.34em;color:var(--accent);margin-top:2px;
+  }
+
+  /* Pill nav */
+  .pills{display:flex;align-items:center;gap:7px;flex:0 1 auto}
+  .pill{
+    font-family:"Hanken Grotesk",sans-serif;font-weight:600;font-size:13px;
+    color:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    padding:7px 13px;
+    line-height:1;white-space:nowrap;
+    transition:border-color .18s ease,color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .pill:active{transform:translateY(0)}
+  .pill--icon{
+    padding:7px;width:33px;height:33px;display:grid;place-items:center;
+    color:#fff;background:var(--accent);border-color:var(--accent);
+    box-shadow:0 6px 14px -6px rgba(20,82,240,.75);
+  }
+  .pill--icon:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+  .pill--icon svg{width:16px;height:16px}
+
+  @media (max-width:380px){
+    .pill{font-size:12px;padding:6px 10px}
+    .brand__text b{font-size:15px}
+  }
+
+  /* ============ HERO HEADER ============ */
+  .hero{
+    max-width:760px;margin-inline:auto;
+    padding:clamp(54px,12vw,104px) var(--pad) clamp(60px,14vw,120px);
+    text-align:left;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:22px;
+    opacity:0;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px}
+  .hero h1{
+    font-family:"Archivo",sans-serif;font-weight:800;
+    font-size:clamp(34px,9.5vw,60px);line-height:1.02;letter-spacing:-.02em;
+    margin-bottom:20px;
+    opacity:0;animation:rise .8s .14s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.10em;
+    background:linear-gradient(90deg,var(--accent),var(--accent-bright));
+    border-radius:4px;opacity:.35;
+  }
+  .hero p.lede{
+    font-size:clamp(16px,4.4vw,19px);color:var(--ink-soft);max-width:48ch;
+    opacity:0;animation:rise .8s .24s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .scrollcue{
+    margin-top:46px;display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--ink-soft);
+    opacity:0;animation:rise .8s .34s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .scrollcue svg{width:16px;height:16px;color:var(--accent);animation:bob 1.8s ease-in-out infinite}
+
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* ============ PARALLAX ============ */
+  /* No sticky. Background stays put; the foreground (van + diggers) is the
+     SAME size, overlaid 1:1, and nudged up/down a little on scroll for a
+     subtle 3-D depth effect. Layers are over-sized so the nudge never
+     reveals an edge. */
+  .parallax{position:relative;height:clamp(460px,82vh,760px);overflow:hidden;background:#0b1426}
+  .parallax__layer{
+    position:absolute;left:0;width:100%;top:-22%;height:144%;
+    object-fit:cover;object-position:center 56%;
+  }
+  .parallax__fg{will-change:transform;filter:drop-shadow(0 16px 24px rgba(7,16,33,.30))}
+  .parallax__grade{
+    position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(180deg,rgba(7,16,33,.30),rgba(7,16,33,0) 20%,rgba(7,16,33,0) 60%,rgba(7,16,33,.32));
+  }
+  .parallax__tag{
+    position:absolute;left:var(--pad);bottom:clamp(26px,6vh,54px);z-index:3;
+    color:#fff;max-width:18ch;
+  }
+  .parallax__tag span{
+    display:inline-block;font-weight:600;font-size:11.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:#bcd0ff;margin-bottom:8px;
+  }
+  .parallax__tag h2{
+    font-family:"Archivo",sans-serif;font-weight:800;
+    font-size:clamp(22px,6.4vw,34px);line-height:1.05;letter-spacing:-.01em;
+    text-shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+
+  /* ============ CTA ============ */
+  .cta{
+    position:relative;z-index:2;background:var(--paper);
+    padding:clamp(64px,16vw,120px) var(--pad);
+    text-align:center;
+  }
+  .cta__inner{max-width:620px;margin-inline:auto}
+  .cta .kicker{
+    font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:18px;
+  }
+  .cta h2{
+    font-family:"Archivo",sans-serif;font-weight:800;
+    font-size:clamp(30px,8.5vw,50px);line-height:1.04;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .cta p{font-size:clamp(15px,4.2vw,18px);color:var(--ink-soft);margin-bottom:34px;max-width:42ch;margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    font-weight:700;font-size:16px;color:#fff;
+    background:linear-gradient(150deg,var(--accent-bright),var(--accent-deep));
+    padding:16px 28px;border-radius:999px;
+    box-shadow:0 18px 34px -14px rgba(20,82,240,.7);
+    transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -14px rgba(20,82,240,.8)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{width:18px;height:18px;transition:transform .2s ease}
+  .btn:hover svg{transform:translateX(4px)}
+
+  .foot{
+    border-top:1px solid var(--line);padding:26px var(--pad);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    color:var(--ink-soft);font-size:13px;
+  }
+  .foot b{font-family:"Archivo",sans-serif;font-weight:800;color:var(--ink);letter-spacing:.03em}
+
+  @media (prefers-reduced-motion:reduce){
+    .eyebrow,.hero h1,.hero p.lede,.scrollcue{animation:none;opacity:1}
+    .scrollcue svg{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#" aria-label="JD Electrical home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 18h6M9.5 21h5M12 2a7 7 0 0 0-4 12.7c.7.6 1 1 1 1.8V17h6v-.5c0-.8.3-1.2 1-1.8A7 7 0 0 0 12 2Z"
+                  stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text"><b>JD</b><span>Electrical</span></span>
+      </a>
+
+      <nav class="pills" aria-label="Primary">
+        <a class="pill pill--icon" href="#" aria-label="Home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="pill" href="#">About</a>
+        <a class="pill" href="#">Services</a>
+        <a class="pill" href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="hero">
+    <span class="eyebrow">Electrical · Earthworks · Solar</span>
+    <h1>Powering the<br><em>job site</em>, start to finish.</h1>
+    <p class="lede">Licensed electrical and groundwork crews for the south-east. One call brings the van, the diggers, and the power.</p>
+    <span class="scrollcue">
+      Scroll to see the crew
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </section>
+
+  <!-- ============ PARALLAX ============ -->
+  <section class="parallax" id="parallax">
+    <img class="parallax__layer parallax__bg" data-bg src="assets/site-bg.png" alt="" />
+    <img class="parallax__layer parallax__fg" data-fg src="assets/van-diggers.png"
+         alt="JD Electrical van with a blue excavator and a red mini loader" />
+    <div class="parallax__grade"></div>
+    <div class="parallax__tag">
+      <span>On site, ready to work</span>
+      <h2>The whole crew, one number.</h2>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="cta__inner">
+      <p class="kicker">No job too small</p>
+      <h2>Ready when you are.</h2>
+      <p>Tell us what the site needs — we'll bring the crew, the gear, and the power.</p>
+      <a class="btn" href="#">Get started
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">© <span id="yr"></span> <b>JD&nbsp;Electrical</b></footer>
+
+  <script>
+    (function () {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      var nav = document.getElementById('nav');
+      var section = document.getElementById('parallax');
+      var fg = section.querySelector('[data-fg]');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Subtle parallax: the foreground starts a little HIGH and eases DOWN a
+      // little as the banner scrolls through the viewport. Background is fixed,
+      // so the van + diggers feel like they sit in front of the scene.
+      var FG_START = -7;   // vh — a little high as the banner enters
+      var FG_END   = 13;   // vh — a little low as it leaves (the 3-D feel)
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      var ticking = false;
+      function render() {
+        ticking = false;
+
+        if (window.scrollY > 8) nav.classList.add('nav--scrolled');
+        else nav.classList.remove('nav--scrolled');
+
+        // Subtle, decorative parallax. Honour reduced-motion by softening the
+        // travel rather than freezing it, so the depth cue still reads.
+        var amp = reduce ? 0.5 : 1;
+
+        var vh = window.innerHeight;
+        var rect = section.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;   // banner centre vs viewport
+        var p = 1 - center / vh;                   // 0 at bottom → 1 at top
+        p = Math.min(Math.max(p, 0), 1);
+
+        var fgY = lerp(FG_START * amp, FG_END * amp, p);
+        fg.style.transform = 'translateY(' + fgY.toFixed(2) + 'vh)';
+      }
+
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(render); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      render();
+    })();
+  </script>
+</body>
+</html>

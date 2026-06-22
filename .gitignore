@@ -1,0 +1,7 @@
+# Loose source art — clean copies live in assets/
+Gemini_Generated_Image_*.png
+Screenshot*.png
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
