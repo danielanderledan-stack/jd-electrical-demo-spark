@@ -3,325 +3,514 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>JD Electrical — Demo Header</title>
-<meta name="description" content="JD Electrical — licensed electrical and earthworks crews. Demo header & parallax." />
+<title>JD Electrical — Licensed Electrician</title>
+<meta name="description" content="JD Electrical — a sparky you can trust. Switchboard upgrades, lighting, power points, safety inspections, EV chargers and fast fault finding." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --accent:#1452F0;        /* deep vibrant blue */
-    --accent-bright:#2E74FF;
-    --accent-deep:#0B33C4;
-    --ink:#0B1426;
-    --ink-soft:#46536F;
     --paper:#FFFFFF;
-    --mist:#F3F6FC;
-    --line:#E3EAF7;
-    --nav-h:64px;
-    --pad:clamp(18px,5vw,40px);
-    --shadow-soft:0 18px 50px -24px rgba(11,20,38,.45);
+    --mist:#F2F8FB;          /* faint cyan-tinted surface */
+    --ink:#0A1620;           /* near-black navy */
+    --ink-soft:#5A6B78;      /* muted body */
+    --accent:#00B4D8;        /* brand cyan */
+    --accent-deep:#0096B7;
+    --accent-wash:#E6F7FB;
+    --line:#E6EDF1;
+    --nav-offset:22px;
+    --pad:clamp(20px,5vw,56px);
+    --maxw:1120px;
+    --shadow-card:0 30px 60px -30px rgba(10,22,32,.45);
+    --shadow-soft:0 18px 40px -24px rgba(10,22,32,.35);
   }
 
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-  html{scroll-behavior:smooth;overflow-x:clip}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
     color:var(--ink);
     background:var(--paper);
-    line-height:1.55;
+    line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:#fff}
 
-  /* ============ NAVBAR (square) ============ */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(160%) blur(10px);
-    border-bottom:1px solid var(--line);
-    transition:box-shadow .25s ease, border-color .25s ease;
-  }
-  .nav--scrolled{box-shadow:0 10px 30px -18px rgba(11,20,38,.5);border-color:transparent}
-  .nav__inner{
-    height:var(--nav-h);
-    max-width:1120px;margin-inline:auto;
-    padding-inline:var(--pad);
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-  }
-
-  /* Brand / monogram */
-  .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
-  .brand__mark{
-    width:34px;height:34px;border-radius:9px;
-    display:grid;place-items:center;
-    background:linear-gradient(150deg,var(--accent-bright),var(--accent-deep));
-    box-shadow:0 6px 16px -6px rgba(20,82,240,.7);
-    flex:0 0 auto;
-  }
-  .brand__mark svg{width:19px;height:19px}
-  .brand__text{display:flex;flex-direction:column;line-height:1}
-  .brand__text b{
-    font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;
-    letter-spacing:.04em;color:var(--ink);
-  }
-  .brand__text span{
-    font-family:"Archivo",sans-serif;font-weight:700;font-size:8.5px;
-    letter-spacing:.34em;color:var(--accent);margin-top:2px;
-  }
-
-  /* Pill nav */
-  .pills{display:flex;align-items:center;gap:7px;flex:0 1 auto}
-  .pill{
-    font-family:"Hanken Grotesk",sans-serif;font-weight:600;font-size:13px;
-    color:var(--ink);
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    padding:7px 13px;
-    line-height:1;white-space:nowrap;
-    transition:border-color .18s ease,color .18s ease,background .18s ease,transform .18s ease;
-  }
-  .pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-  .pill:active{transform:translateY(0)}
-  .pill--icon{
-    padding:7px;width:33px;height:33px;display:grid;place-items:center;
-    color:#fff;background:var(--accent);border-color:var(--accent);
-    box-shadow:0 6px 14px -6px rgba(20,82,240,.75);
-  }
-  .pill--icon:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
-  .pill--icon svg{width:16px;height:16px}
-
-  @media (max-width:380px){
-    .pill{font-size:12px;padding:6px 10px}
-    .brand__text b{font-size:15px}
-  }
-
-  /* ============ HERO HEADER ============ */
-  .hero{
-    max-width:760px;margin-inline:auto;
-    padding:clamp(54px,12vw,104px) var(--pad) clamp(60px,14vw,120px);
-    text-align:left;
-  }
   .eyebrow{
+    font-family:"Space Mono",ui-monospace,monospace;
+    font-size:clamp(12px,1.5vw,14px);
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    font-weight:700;
+  }
+  .display{
+    font-family:"Archivo",sans-serif;
+    font-weight:900;
+    line-height:.95;
+    letter-spacing:-.02em;
+  }
+  .accent{color:var(--accent)}
+
+  /* ============================ NAVBAR (pill) ============================ */
+  .nav{
+    position:fixed;left:50%;top:var(--nav-offset);
+    transform:translateX(-50%);
+    z-index:100;
+    display:flex;align-items:center;gap:6px;
+    padding:8px 8px 8px 10px;
+    background:rgba(255,255,255,.78);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border:1px solid var(--line);
+    border-radius:999px;
+    box-shadow:0 10px 30px -16px rgba(10,22,32,.35);
+    transition:box-shadow .3s ease, transform .3s ease;
+  }
+  .nav.is-scrolled{box-shadow:0 16px 38px -16px rgba(10,22,32,.45)}
+  .nav__brand{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:999px;
+    background:var(--accent);color:#fff;
+    box-shadow:0 8px 18px -8px rgba(0,180,216,.8);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav__brand:hover{transform:translateY(-1px);box-shadow:0 12px 22px -8px rgba(0,180,216,.9)}
+  .nav__brand svg{width:19px;height:19px}
+  .nav__link{
+    padding:9px 18px;border-radius:999px;
+    font-weight:600;font-size:15px;color:var(--ink);
+    transition:background .2s ease,color .2s ease;
+  }
+  .nav__link:hover{background:var(--mist);color:var(--accent-deep)}
+  .nav__sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+
+  /* ============================ HERO ============================ */
+  .hero{
+    position:relative;
+    padding:calc(var(--nav-offset) + 120px) var(--pad) 40px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero__glow{
+    position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+    width:min(820px,92vw);height:min(820px,92vw);
+    background:radial-gradient(circle, rgba(0,180,216,.20) 0%, rgba(0,180,216,.07) 38%, transparent 66%);
+    z-index:0;pointer-events:none;
+  }
+  .hero__eyebrow{position:relative;z-index:2}
+  .hero__chip{
     display:inline-flex;align-items:center;gap:9px;
-    font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:22px;
-    opacity:0;animation:rise .7s .05s cubic-bezier(.2,.7,.2,1) forwards;
+    margin-bottom:22px;padding:8px 16px 8px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    box-shadow:var(--shadow-soft);
+    font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);font-weight:700;
   }
-  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px}
+  .hero__chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
   .hero h1{
-    font-family:"Archivo",sans-serif;font-weight:800;
-    font-size:clamp(34px,9.5vw,60px);line-height:1.02;letter-spacing:-.02em;
-    margin-bottom:20px;
-    opacity:0;animation:rise .8s .14s cubic-bezier(.2,.7,.2,1) forwards;
+    position:relative;z-index:2;
+    font-size:clamp(40px,8.2vw,86px);
+    max-width:14ch;margin:0 auto;
   }
-  .hero h1 em{font-style:normal;color:var(--accent);position:relative}
-  .hero h1 em::after{
-    content:"";position:absolute;left:0;right:0;bottom:.08em;height:.10em;
-    background:linear-gradient(90deg,var(--accent),var(--accent-bright));
-    border-radius:4px;opacity:.35;
+  .hero__sub{
+    position:relative;z-index:2;
+    margin:22px auto 0;max-width:48ch;
+    font-size:clamp(16px,2.1vw,20px);color:var(--ink-soft);
   }
-  .hero p.lede{
-    font-size:clamp(16px,4.4vw,19px);color:var(--ink-soft);max-width:48ch;
-    opacity:0;animation:rise .8s .24s cubic-bezier(.2,.7,.2,1) forwards;
+  .hero__media{
+    position:relative;z-index:2;
+    margin:clamp(18px,4vw,40px) auto -6px;
+    width:min(560px,86vw);
+    will-change:transform;
   }
-  .scrollcue{
-    margin-top:46px;display:inline-flex;align-items:center;gap:10px;
-    font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--ink-soft);
-    opacity:0;animation:rise .8s .34s cubic-bezier(.2,.7,.2,1) forwards;
+  .hero__media img{
+    width:100%;
+    filter:drop-shadow(0 38px 36px rgba(10,22,32,.30));
   }
-  .scrollcue svg{width:16px;height:16px;color:var(--accent);animation:bob 1.8s ease-in-out infinite}
-
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-
-  /* ============ PARALLAX ============ */
-  /* No sticky. Background stays put; the foreground (van + diggers) is the
-     SAME size, overlaid 1:1, and nudged up/down a little on scroll for a
-     subtle 3-D depth effect. Layers are over-sized so the nudge never
-     reveals an edge. */
-  .parallax{position:relative;height:clamp(460px,82vh,760px);overflow:hidden;background:#0b1426}
-  .parallax__layer{
-    position:absolute;left:0;width:100%;top:-22%;height:144%;
-    object-fit:cover;object-position:center 56%;
-  }
-  .parallax__fg{will-change:transform;filter:drop-shadow(0 16px 24px rgba(7,16,33,.30))}
-  .parallax__grade{
-    position:absolute;inset:0;pointer-events:none;z-index:2;
-    background:linear-gradient(180deg,rgba(7,16,33,.30),rgba(7,16,33,0) 20%,rgba(7,16,33,0) 60%,rgba(7,16,33,.32));
-  }
-  .parallax__tag{
-    position:absolute;left:var(--pad);bottom:clamp(26px,6vh,54px);z-index:3;
-    color:#fff;max-width:18ch;
-  }
-  .parallax__tag span{
-    display:inline-block;font-weight:600;font-size:11.5px;letter-spacing:.18em;
-    text-transform:uppercase;color:#bcd0ff;margin-bottom:8px;
-  }
-  .parallax__tag h2{
-    font-family:"Archivo",sans-serif;font-weight:800;
-    font-size:clamp(22px,6.4vw,34px);line-height:1.05;letter-spacing:-.01em;
-    text-shadow:0 6px 24px rgba(0,0,0,.4);
+  .hero__ground{
+    position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+    width:74%;height:42px;
+    background:radial-gradient(ellipse at center, rgba(10,22,32,.28) 0%, rgba(10,22,32,0) 70%);
+    z-index:1;filter:blur(2px);
   }
 
-  /* ============ CTA ============ */
-  .cta{
-    position:relative;z-index:2;background:var(--paper);
-    padding:clamp(64px,16vw,120px) var(--pad);
+  /* ============================ CTA BAR ============================ */
+  .ctabar{padding:6px var(--pad) 0}
+  .ctabar__inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;
+    padding:14px;
+    background:var(--ink);
+    border-radius:22px;
+    box-shadow:var(--shadow-card);
+  }
+  .ctabar__item{
+    display:inline-flex;align-items:center;gap:13px;
+    padding:12px 20px;border-radius:14px;
+    color:#fff;transition:background .2s ease;
+    flex:1 1 240px;min-width:0;
+  }
+  .ctabar__item:hover{background:rgba(255,255,255,.06)}
+  .ctabar__ico{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:12px;
+    background:rgba(0,180,216,.16);color:var(--accent);
+  }
+  .ctabar__ico svg{width:21px;height:21px}
+  .ctabar__label{display:block;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8FA3B0}
+  .ctabar__value{display:block;font-weight:700;font-size:clamp(16px,2vw,19px);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ctabar__cta{
+    flex:none;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:15px 26px;border-radius:14px;
+    background:var(--accent);color:#fff;font-weight:700;font-size:16px;
+    box-shadow:0 14px 26px -12px rgba(0,180,216,.9);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .ctabar__cta:hover{transform:translateY(-2px);background:var(--accent-deep)}
+
+  /* ============================ TAGLINE ============================ */
+  .tagline{
+    padding:clamp(80px,14vw,160px) var(--pad);
     text-align:center;
   }
-  .cta__inner{max-width:620px;margin-inline:auto}
-  .cta .kicker{
-    font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--accent);margin-bottom:18px;
+  .tagline p{
+    font-size:clamp(34px,7vw,82px);
+    max-width:none;
   }
-  .cta h2{
-    font-family:"Archivo",sans-serif;font-weight:800;
-    font-size:clamp(30px,8.5vw,50px);line-height:1.04;letter-spacing:-.02em;
-    margin-bottom:18px;
-  }
-  .cta p{font-size:clamp(15px,4.2vw,18px);color:var(--ink-soft);margin-bottom:34px;max-width:42ch;margin-inline:auto}
-  .btn{
-    display:inline-flex;align-items:center;gap:11px;
-    font-weight:700;font-size:16px;color:#fff;
-    background:linear-gradient(150deg,var(--accent-bright),var(--accent-deep));
-    padding:16px 28px;border-radius:999px;
-    box-shadow:0 18px 34px -14px rgba(20,82,240,.7);
-    transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;
-  }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -14px rgba(20,82,240,.8)}
-  .btn:active{transform:translateY(0)}
-  .btn svg{width:18px;height:18px;transition:transform .2s ease}
-  .btn:hover svg{transform:translateX(4px)}
 
-  .foot{
-    border-top:1px solid var(--line);padding:26px var(--pad);
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    color:var(--ink-soft);font-size:13px;
+  /* ============================ SERVICES (horizontal scroll) ========== */
+  .services{position:relative;height:600vh;background:var(--mist)}
+  .services__sticky{
+    position:sticky;top:0;height:100vh;
+    overflow:hidden;display:flex;align-items:center;
   }
-  .foot b{font-family:"Archivo",sans-serif;font-weight:800;color:var(--ink);letter-spacing:.03em}
+  .services__dots{
+    position:absolute;left:0;right:0;bottom:clamp(26px,6vh,52px);
+    z-index:6;display:flex;justify-content:center;gap:11px;pointer-events:none;
+  }
+  .services__dots span{
+    width:9px;height:9px;border-radius:999px;background:rgba(10,22,32,.18);
+    transition:background .35s ease, transform .35s ease;
+  }
+  .services__dots span.is-active{background:var(--accent);transform:scale(1.3)}
+
+  .services__track{display:flex;height:100%;will-change:transform}
+  .panel{
+    flex:0 0 100vw;height:100%;
+    display:flex;align-items:center;justify-content:flex-start;
+    padding:clamp(92px,13vh,140px) var(--pad) clamp(70px,9vh,110px);
+  }
+  .panel__inner{width:min(600px,100%);display:flex;flex-direction:column}
+  .panel__label{margin-bottom:18px}
+  .panel h2{
+    font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1;
+    font-size:clamp(32px,5.2vw,56px);
+  }
+  .panel__desc{margin-top:18px;font-size:clamp(16px,2vw,19px);color:var(--ink-soft);max-width:42ch}
+
+  /* 3D image cards */
+  .panel__media{
+    margin-top:clamp(26px,4vw,40px);
+    perspective:1200px;
+  }
+  .card3d{
+    position:relative;
+    aspect-ratio:16/10;width:100%;
+    border-radius:26px;
+    background:
+      radial-gradient(120% 140% at 18% 12%, #ffffff 0%, #EAF7FB 46%, #D2EEF6 100%);
+    border:1px solid #fff;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.9) inset,
+      0 40px 60px -30px rgba(0,131,160,.55),
+      0 18px 30px -22px rgba(10,22,32,.4);
+    transform:rotateX(8deg) rotateY(-9deg) rotateZ(.4deg);
+    transform-style:preserve-3d;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;
+  }
+  .panel:hover .card3d{transform:rotateX(5deg) rotateY(-5deg)}
+  .card3d::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,0) 42%);
+    pointer-events:none;
+  }
+  .card3d__glyph{
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%) translateZ(46px);
+    width:clamp(96px,16vw,150px);height:clamp(96px,16vw,150px);
+    display:flex;align-items:center;justify-content:center;
+    border-radius:24px;color:var(--accent-deep);
+    background:linear-gradient(160deg,#fff,#EAF8FC);
+    box-shadow:0 22px 34px -16px rgba(0,131,160,.6), 0 2px 0 rgba(255,255,255,.9) inset;
+  }
+  .card3d__glyph svg{width:54%;height:54%}
+  .card3d__tag{
+    position:absolute;left:18px;bottom:16px;transform:translateZ(30px);
+    font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent-deep);font-weight:700;
+    background:rgba(255,255,255,.7);padding:5px 10px;border-radius:8px;
+  }
+  .card3d__dots{position:absolute;right:16px;top:14px;display:flex;gap:6px;transform:translateZ(24px)}
+  .card3d__dots span{width:8px;height:8px;border-radius:50%;background:rgba(0,150,183,.35)}
+  .card3d__dots span:first-child{background:var(--accent)}
+
+  /* hint for first panel */
+  .scrollhint{
+    position:absolute;left:50%;bottom:clamp(56px,9vh,86px);transform:translateX(-50%);
+    z-index:6;display:flex;align-items:center;gap:9px;
+    font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);transition:opacity .3s ease;pointer-events:none;
+  }
+  .scrollhint svg{width:16px;height:16px;animation:nudge 1.4s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+  /* ============================ FOOTER ============================ */
+  .foot{padding:46px var(--pad);text-align:center;color:var(--ink-soft);font-size:14px;background:var(--paper)}
+  .foot b{color:var(--ink)}
+
+  /* ============================ RESPONSIVE ============================ */
+  @media (max-width:760px){
+    .nav__link{padding:9px 14px;font-size:14px}
+    .ctabar__inner{flex-direction:column;align-items:stretch}
+    .ctabar__item{flex:1 1 auto}
+    .ctabar__cta{justify-content:center}
+
+    /* keep the horizontal side-scroll on every width (matches the reference) */
+    .card3d{transform:rotateX(6deg) rotateY(-6deg)}
+  }
 
   @media (prefers-reduced-motion:reduce){
-    .eyebrow,.hero h1,.hero p.lede,.scrollcue{animation:none;opacity:1}
-    .scrollcue svg{animation:none}
     html{scroll-behavior:auto}
+    .card3d,.scrollhint svg{transition:none;animation:none}
   }
 </style>
 </head>
 <body>
 
-  <!-- ============ NAVBAR ============ -->
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="brand" href="#" aria-label="JD Electrical home">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M9 18h6M9.5 21h5M12 2a7 7 0 0 0-4 12.7c.7.6 1 1 1 1.8V17h6v-.5c0-.8.3-1.2 1-1.8A7 7 0 0 0 12 2Z"
-                  stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand__text"><b>JD</b><span>Electrical</span></span>
-      </a>
+  <!-- ====================== NAVBAR ====================== -->
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#top" class="nav__brand" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M9.5 20v-5h5v5"/></svg>
+    </a>
+    <span class="nav__sep" aria-hidden="true"></span>
+    <a href="#" class="nav__link">About</a>
+    <a href="#" class="nav__link">Contact</a>
+  </nav>
 
-      <nav class="pills" aria-label="Primary">
-        <a class="pill pill--icon" href="#" aria-label="Home" aria-current="page">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a class="pill" href="#">About</a>
-        <a class="pill" href="#">Services</a>
-        <a class="pill" href="#">Contact</a>
-      </nav>
+  <!-- ====================== HERO ====================== -->
+  <header class="hero" id="top">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <span class="hero__eyebrow"><span class="hero__chip"><span class="dot"></span>JD Electrical · Licensed &amp; Insured</span></span>
+    <h1 class="display">Reliable power, <span class="accent">done right.</span></h1>
+    <p class="hero__sub">Your local electrician for homes and businesses — clean workmanship, upfront pricing, and the job finished properly the first time.</p>
+    <div class="hero__media" id="heroMedia">
+      <div class="hero__ground" aria-hidden="true"></div>
+      <img src="jd-hero.png" alt="JD, the electrician, standing beside the JD Electrical work van" />
     </div>
   </header>
 
-  <!-- ============ HERO HEADER ============ -->
-  <section class="hero">
-    <span class="eyebrow">Electrical · Earthworks · Solar</span>
-    <h1>Powering the<br><em>job site</em>, start to finish.</h1>
-    <p class="lede">Licensed electrical and groundwork crews for the south-east. One call brings the van, the diggers, and the power.</p>
-    <span class="scrollcue">
-      Scroll to see the crew
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
-  </section>
-
-  <!-- ============ PARALLAX ============ -->
-  <section class="parallax" id="parallax">
-    <img class="parallax__layer parallax__bg" data-bg src="assets/site-bg.png" alt="" />
-    <img class="parallax__layer parallax__fg" data-fg src="assets/van-diggers.png"
-         alt="JD Electrical van with a blue excavator and a red mini loader" />
-    <div class="parallax__grade"></div>
-    <div class="parallax__tag">
-      <span>On site, ready to work</span>
-      <h2>The whole crew, one number.</h2>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="cta">
-    <div class="cta__inner">
-      <p class="kicker">No job too small</p>
-      <h2>Ready when you are.</h2>
-      <p>Tell us what the site needs — we'll bring the crew, the gear, and the power.</p>
-      <a class="btn" href="#">Get started
-        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <!-- ====================== CTA BAR ====================== -->
+  <section class="ctabar" aria-label="Contact">
+    <div class="ctabar__inner">
+      <a class="ctabar__item" href="tel:0448228805">
+        <span class="ctabar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        </span>
+        <span><span class="ctabar__label">Call us</span><span class="ctabar__value">0448 228 805</span></span>
+      </a>
+      <a class="ctabar__item" href="mailto:info@jdelectric.com.au">
+        <span class="ctabar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        </span>
+        <span><span class="ctabar__label">Email</span><span class="ctabar__value">info@jdelectric.com.au</span></span>
+      </a>
+      <a class="ctabar__cta" href="tel:0448228805">
+        Get a quote
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
     </div>
   </section>
 
-  <footer class="foot">© <span id="yr"></span> <b>JD&nbsp;Electrical</b></footer>
+  <!-- ====================== TAGLINE ====================== -->
+  <section class="tagline">
+    <p class="display">A sparky you can <span class="accent">trust.</span></p>
+  </section>
 
-  <script>
-    (function () {
-      document.getElementById('yr').textContent = new Date().getFullYear();
+  <!-- ====================== SERVICES (horizontal) ====================== -->
+  <section class="services" id="services" aria-label="Services">
+    <div class="services__sticky">
+      <div class="services__track" id="track">
 
-      var nav = document.getElementById('nav');
-      var section = document.getElementById('parallax');
-      var fg = section.querySelector('[data-fg]');
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 01 / 06</span>
+            <h2>Switchboard <span class="accent">upgrades.</span></h2>
+            <p class="panel__desc">Old fuses and nuisance tripping? We replace tired boards with modern switchboards — RCD safety protection on every circuit, neatly labelled and built to code.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h4M7 11h4M7 15h4"/><path d="M15 7v4"/><path d="M17 9h-4"/><path d="M15 15h2"/></svg>
+                </div>
+                <span class="card3d__tag">Safety first</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      // Subtle parallax: the foreground starts a little HIGH and eases DOWN a
-      // little as the banner scrolls through the viewport. Background is fixed,
-      // so the van + diggers feel like they sit in front of the scene.
-      var FG_START = -7;   // vh — a little high as the banner enters
-      var FG_END   = 13;   // vh — a little low as it leaves (the 3-D feel)
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 02 / 06</span>
+            <h2>Lighting design &amp; <span class="accent">install.</span></h2>
+            <p class="panel__desc">From energy-smart LED downlights to feature pendants and outdoor lighting — planned for even, glare-free light and installed clean, every time.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg>
+                </div>
+                <span class="card3d__tag">LED ready</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      function lerp(a, b, t) { return a + (b - a) * t; }
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 03 / 06</span>
+            <h2>Power points &amp; <span class="accent">GPOs.</span></h2>
+            <p class="panel__desc">Extra outlets, USB-C points, and weatherproof outdoor power — installed exactly where you need them, with no mess left behind.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 15h6"/></svg>
+                </div>
+                <span class="card3d__tag">Indoor + outdoor</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      var ticking = false;
-      function render() {
-        ticking = false;
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 04 / 06</span>
+            <h2>Safety <span class="accent">inspections.</span></h2>
+            <p class="panel__desc">Full property checks and safety-switch testing so your home or workplace stays compliant and protected — with a clear report you can actually read.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <span class="card3d__tag">Certified</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        if (window.scrollY > 8) nav.classList.add('nav--scrolled');
-        else nav.classList.remove('nav--scrolled');
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 05 / 06</span>
+            <h2>EV charger <span class="accent">install.</span></h2>
+            <p class="panel__desc">Charge at home overnight. We supply, install and configure wall-mounted EV chargers for every make and model — load-managed and ready to go.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18" rx="2"/><path d="M5 9h10"/><path d="m19 8 2 2v6a2 2 0 0 1-2 2"/><path d="M11 5.5 9 8h2.5L9.5 10.5"/></svg>
+                </div>
+                <span class="card3d__tag">Home + business</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        // Subtle, decorative parallax. Honour reduced-motion by softening the
-        // travel rather than freezing it, so the depth cue still reads.
-        var amp = reduce ? 0.5 : 1;
+        <article class="panel">
+          <div class="panel__inner">
+            <span class="eyebrow panel__label">Service 06 / 06</span>
+            <h2>Fault finding &amp; <span class="accent">repairs.</span></h2>
+            <p class="panel__desc">Lights flickering or power dropping out? We track the fault down fast, explain what's wrong in plain English, and fix it right the first time.</p>
+            <div class="panel__media">
+              <div class="card3d">
+                <span class="card3d__dots"><span></span><span></span><span></span></span>
+                <div class="card3d__glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>
+                </div>
+                <span class="card3d__tag">Fast response</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        var vh = window.innerHeight;
-        var rect = section.getBoundingClientRect();
-        var center = rect.top + rect.height / 2;   // banner centre vs viewport
-        var p = 1 - center / vh;                   // 0 at bottom → 1 at top
-        p = Math.min(Math.max(p, 0), 1);
+      </div>
 
-        var fgY = lerp(FG_START * amp, FG_END * amp, p);
-        fg.style.transform = 'translateY(' + fgY.toFixed(2) + 'vh)';
-      }
+      <div class="services__dots" id="dots" aria-hidden="true">
+        <span class="is-active"></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
 
-      function onScroll() {
-        if (!ticking) { ticking = true; requestAnimationFrame(render); }
-      }
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="foot">
+    <b>JD Electrical</b> — Licensed Electrical Contractor · 0448 228 805 · info@jdelectric.com.au<br />
+    © 2026 JD Electrical. Demo site.
+  </footer>
 
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      render();
-    })();
-  </script>
+<script>
+  // Pill nav shadow on scroll
+  const nav = document.getElementById('nav');
+  // Hero parallax
+  const heroMedia = document.getElementById('heroMedia');
+  // Horizontal side-scroll services (active at every width — matches reference)
+  const services = document.getElementById('services');
+  const sticky = services.querySelector('.services__sticky');
+  const track = document.getElementById('track');
+  const dots = [...document.getElementById('dots').children];
+  const PANELS = track.children.length;
+
+  let maxTranslate = 0;
+  let ticking = false;
+
+  function measure(){
+    maxTranslate = track.scrollWidth - sticky.clientWidth;
+  }
+
+  function update(){
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset;
+
+    nav.classList.toggle('is-scrolled', y > 12);
+    if(heroMedia){
+      heroMedia.style.transform = y < window.innerHeight ? 'translateY(' + (y * 0.12) + 'px)' : '';
+    }
+
+    const start = services.offsetTop;
+    const scrollable = services.offsetHeight - window.innerHeight;
+    let p = (y - start) / scrollable;
+    p = Math.max(0, Math.min(1, p));
+
+    track.style.transform = 'translate3d(' + (-p * maxTranslate) + 'px,0,0)';
+
+    const idx = Math.round(p * (PANELS - 1));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  }
+
+  function onScroll(){
+    if(!ticking){ requestAnimationFrame(update); ticking = true; }
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', () => { measure(); update(); });
+  window.addEventListener('load', () => { measure(); update(); });
+  measure(); update();
+</script>
 </body>
 </html>
